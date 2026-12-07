@@ -1,8 +1,8 @@
-# Análisis de ventas - Fabriperez Chauca
+# Pipeline ELT end-to-end con arquitectura medallion en Databricks
 
 ## Descripción y objetivos
 
-Negocio familiar de uniformes y accesorios policiales. Registraba sus ventas en un Excel antes de empezar a usar una app de inventario.
+Fabriperez es un negocio de venta de uniformes y accesorios policiales. Registraba sus ventas en un Excel antes de empezar a usar una app de inventario.
 
 Objetivos:
 - Limpiar y ordenar el registro de ventas.
@@ -17,11 +17,11 @@ Arquitectura medallion en Databricks:
 - Landing: el Excel original y su exportación a CSV, sin cambios.
 - Bronze: el CSV como tabla, todo como texto, con metadatos de carga.
 - Silver: datos limpios, tipados y validados.
-- Gold: una tabla ancha (OBT) con columnas de negocio y una vista por KPI.
+- Gold: una tabla ancha (OBT) con columnas de negocio (columnas derivadas) y una vista por KPI.
 
 ## Tecnologías
 
-- Databricks (Free Edition), Unity Catalog, Delta Lake
+- Databricks, Unity Catalog, Delta Lake
 - Spark SQL
 - AI/BI Dashboards de Databricks
 - Git y GitHub
@@ -59,16 +59,24 @@ Visualizaciones:
     00_setup/
         01_crear_catalogo_esquemas_volumen
     02_bronze/
-        01_cargar_ventas
+        01_ddl_bronze_ventas
+        02_cargar_ventas_bronze
     03_eda/
         01_eda_general
         02_eda_kpis
     04_silver/
         01_ddl_silver_ventas
-        02_cargar_silver_ventas
+        02_cargar_ventas_silver
     05_gold/
         01_ddl_gold_ventas_obt
-        02_crear_vistas_kpis
+        02_vista_kpi_venta_neta_mensual
+        03_vista_kpi_top_productos
+        04_vista_kpi_descuentos
+        05_vista_kpi_formas_pago
+        06_vista_kpi_ingresos_por_categoria
+        07_validacion_kpis
+    06_semantic
+        01_mv_ventas
     docs/
         bitacora.md
         kpis.md

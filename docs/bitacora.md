@@ -72,3 +72,5 @@ Hallazgos y decisiones del proyecto, en orden cronológico.
 - SCD tipo 2 en `dim_producto_scd2` (práctica): `MERGE` cierra la versión vieja e `INSERT` agrega la nueva cuando cambia la categoría.
 - La fact busca la versión vigente en la fecha de cada venta (`valid_from` / `valid_to`).
 - Probado con un cambio simulado de categoría: ventas pasadas quedan en la versión anterior.
+- Job `pipeline_ventas_diario` en Databricks: bronze → silver → OBT → 5 KPIs en paralelo, todos los días a las 22:00 (America/Guayaquil). Usa la versión PySpark. Alerta por email si falla.
+- Databricks Free Edition no puede leer Cloudflare R2 (dominio bloqueado). La integración con la app queda para AWS.

@@ -18,6 +18,7 @@ Arquitectura medallion en Databricks:
 - Bronze: el CSV como tabla, todo como texto, con metadatos de carga.
 - Silver: datos limpios, tipados y validados.
 - Gold: una tabla ancha (OBT) con columnas de negocio (columnas derivadas) y una vista por KPI.
+- Orquestación: Databricks Job diario (22:00) con la versión PySpark. Los 5 KPIs se calculan en paralelo después de la OBT.
 
 ## Tecnologías
 

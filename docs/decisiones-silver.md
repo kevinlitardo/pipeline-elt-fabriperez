@@ -4,7 +4,7 @@
 
 - Filas vacías: no tienen datos.
 - Filas sin fecha: todos los KPIs son mensuales.
-- "arreglos local" en la categoría "otros": son gastos del local registrados como ventas.
+- Gastos del local: productos que contienen "arreglo" y "local" (por ejemplo "arreglos local" y "arreglo local"). Se filtra solo por producto, porque la categoría de esas filas varía.
 - Filas sin cantidad o sin precio: no tienen monto y no aportan a ningún KPI.
 
 ## Columnas
@@ -13,7 +13,8 @@
 - `precio_dado` pasa a llamarse `precio_venta`, para no confundirlo con el precio de lista.
 - `fecha`: se corrige el guion por barra. Si el año está mal escrito (0202), se cambia a 2026. El mes es correcto según el negocio.
 - `categoria` y `forma_pago`: se quitan espacios, se pasan a minúsculas y se unifican variantes y errores de tipeo.
-- `producto`: se quitan espacios y se pasa a minúsculas. No se unifica a mano, porque el top de productos no tiene variantes.
+- `categoria`: cada producto toma su categoría más frecuente, porque se escribía a mano en cada venta. En empate, por orden alfabético. Las ventas sin producto conservan su categoría original.
+- `producto`: se quitan espacios y se pasa a minúsculas. No se unifica a mano, porque el top de productos no tiene variantes. Si es `null` sigue con valores válidos, sigue contando como venta aunque no se sepa qué se vendió.
 - `talla` y `observaciones`: sin cambios. Casi siempre están vacías.
 
 ## Columnas recalculadas

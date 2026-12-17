@@ -50,3 +50,25 @@ Hallazgos y decisiones del proyecto, en orden cronológico.
 - Verificación final: la venta neta mensual coincide en los KPIs 1, 4 y 5.
 - El negocio sigue registrando en el Excel hasta terminar de cargar su inventario en la app. La carga única deja de aplicar: queda pendiente automatizar la ingesta.
 - Dashboard en Databricks con los 5 KPIs e ingesta automática y filtro por mes en kpis consideraados como pendiente.
+
+## 2026-12-06
+- Pasaron a silver egresos y problablemente a los KPI's, se filtró producto "arreglos local" + categoría "otros" como egresos desde bronze, pero "arreglo local" (singular) pasó y además tiene más de una categoría asignada
+- Hay productos con más de una categoría en silver y la OBT
+- Se opta por volver a filtrar los datos de silver para quitar los egresos
+- Se opta por asignar la categoría más frecuente a cada producto (la moda) desde silver, para que la OBT y su dimensión en versión STAR tengan sentido
+
+## 2026-12-07
+- Había productos que estaban registrados con más de una categoría (hasta 4). Se asigna a cada producto su categoría más frecuente, en silver. Cambian los porcentajes del KPI 5.
+- Modelo estrella de práctica en gold: `fact_venta`, `dim_producto` y `dim_fecha`. Los 5 KPIs dan los mismos resultados que en la OBT.
+
+## 2026-12-16
+- Pipeline completo replicado en PySpark (bronze, EDA general, silver, OBT y 5 KPIs) en el catálogo `fabriperezchauca_pyspark`.
+- 20 fechas con guion no se convertían en PySpark: el `replace` cambiaba el guion por texto vacío en lugar de barra. Corregido.
+- La validación encontró que el KPI 4 en SQL usaba "sin_registrar" y en PySpark "sin registrar". Unificado a "sin registrar".
+- Los 5 KPIs dan los mismos resultados en SQL y PySpark.
+
+## 2026-12-17
+
+- SCD tipo 2 en `dim_producto_scd2` (práctica): `MERGE` cierra la versión vieja e `INSERT` agrega la nueva cuando cambia la categoría.
+- La fact busca la versión vigente en la fecha de cada venta (`valid_from` / `valid_to`).
+- Probado con un cambio simulado de categoría: ventas pasadas quedan en la versión anterior.

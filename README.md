@@ -25,12 +25,15 @@ Arquitectura medallion en Databricks:
 - Spark SQL
 - AI/BI Dashboards de Databricks
 - Git y GitHub
+- PySpark
 
 ## Modelado de datos
 
 - Grano: una fila = un producto vendido en una fecha. El registro no tiene número de venta.
 - Gold usa una OBT (One Big Table): hay un solo hecho (ventas) y no hay dimensiones separadas.
 - Los KPIs son vistas sobre la OBT, para que siempre estén actualizados.
+- Como práctica, se construyó también un modelo estrella (`fact_venta`, `dim_producto`, `dim_fecha`) sobre el mismo silver. Da los mismos resultados que la OBT. Ver `docs/decisiones-gold-star.md`.
+- El pipeline está implementado dos veces, en SQL y en PySpark, con resultados validados entre sí (`pyspark/06_validacion`).
 
 ## Dashboard analítico
 
